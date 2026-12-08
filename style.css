@@ -537,6 +537,101 @@ a:hover {
   line-height: 1.7;
 }
 
+
+/* --- Certifications Section --- */
+.certifications-section {
+  background-color: var(--section-bg-about);
+}
+
+.cert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.cert-filters .filter-btn {
+  text-transform: none;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.cert-card {
+  background-color: var(--background-dark);
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border-top: 3px solid var(--accent-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 210, 211, 0.3);
+}
+
+.cert-icon {
+  font-size: 2em;
+  color: var(--accent-color);
+}
+
+.cert-type {
+  align-self: flex-start;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-color);
+  background: rgba(0, 210, 211, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.cert-card h3 {
+  font-size: 1.15em;
+  color: var(--text-light);
+}
+
+.cert-issuer {
+  color: var(--text-light);
+  opacity: 0.85;
+  font-size: 0.95em;
+}
+
+.cert-date,
+.cert-id {
+  color: var(--secondary-color);
+  font-size: 0.85em;
+}
+
+.cert-link {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.cert-link:hover {
+  text-decoration: underline;
+}
+
+.cert-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--secondary-color);
+  padding: 30px 0;
+}
+
 /* --- Contact Section --- */
 .contact-section {
   /* UPDATED: Using a new variable for Contact background */
