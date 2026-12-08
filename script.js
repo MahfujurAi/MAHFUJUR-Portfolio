@@ -136,8 +136,61 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // --- Certifications (data lives in certifications.js) ---
+  const certFilters = document.getElementById("cert-filters");
+  const certGrid = document.getElementById("cert-grid");
+
+  if (certFilters && certGrid && typeof CERTIFICATIONS !== "undefined") {
+    const escapeHtml = (str) =>
+      String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+
+    const renderCerts = (type) => {
+      const list = CERTIFICATIONS.filter((c) => type === "all" || c.type === type);
+      if (list.length === 0) {
+        certGrid.innerHTML = `<p class="cert-empty">Certificates in this category are coming soon.</p>`;
+        return;
+      }
+      certGrid.innerHTML = list
+        .map((c) => {
+          const t = CERT_TYPES[c.type] || { label: c.type, icon: "fas fa-certificate" };
+          const safeLink = /^https?:\/\//i.test(c.link || "") ? c.link : "";
+          return `
+          <div class="cert-card">
+            <div class="cert-icon"><i class="${escapeHtml(t.icon)}"></i></div>
+            <span class="cert-type">${escapeHtml(t.label)}</span>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p class="cert-issuer">${escapeHtml(c.issuer)}</p>
+            ${c.date ? `<p class="cert-date"><i class="far fa-calendar-alt"></i> ${escapeHtml(c.date)}</p>` : ""}
+            ${c.id ? `<p class="cert-id">Credential ID: ${escapeHtml(c.id)}</p>` : ""}
+            ${safeLink ? `<a class="cert-link" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>` : ""}
+          </div>`;
+        })
+        .join("");
+    };
+
+    const types = [["all", "All"], ...Object.entries(CERT_TYPES).map(([k, v]) => [k, v.label])];
+    certFilters.innerHTML = types
+      .map(([k, label]) => {
+        const count = k === "all" ? CERTIFICATIONS.length : CERTIFICATIONS.filter((c) => c.type === k).length;
+        return `<button class="filter-btn${k === "all" ? " active" : ""}" data-type="${escapeHtml(k)}">${escapeHtml(label)} (${count})</button>`;
+      })
+      .join("");
+
+    certFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      certFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCerts(btn.dataset.type);
+    });
+
+    renderCerts("all");
+  }
+
   // --- Project Filtering Logic ---
-  const filterButtons = document.querySelectorAll(".filter-btn");
+  const filterButtons = document.querySelectorAll(".project-filters .filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
 
   filterButtons.forEach((button) => {
